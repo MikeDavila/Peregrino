@@ -1,0 +1,248 @@
+/* ===========================
+   Reset y tipografía básica
+   =========================== */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: #0f172a;
+  background: #fff; /* fondo claro global */
+}
+
+/* ===========================
+   Utilidades de layout
+   =========================== */
+/* Contenedor de secciones con ancho máximo */
+.section-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Forzar secciones a usar todo el ancho de la ventana (full-bleed) */
+.full-bleed {
+  width: 100vw;
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ===========================
+   Header
+   =========================== */
+.header {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, .9);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid #e5e7eb;
+  z-index: 50;
+}
+
+/* Contenedor interno del Header */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Logo */
+.logo {
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-decoration: none;
+  color: #0f172a;
+}
+
+/* Botón hamburguesa (mobile) */
+.menu-btn {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+}
+.menu-btn .bar {
+  width: 22px;
+  height: 2px;
+  background: #0f172a;
+  display: block;
+}
+
+/* Nav base */
+.nav { display: none; }
+.nav a {
+  margin: 0 8px;
+  text-decoration: none;
+  color: #0f172a;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+.nav a:hover { color: #1d4ed8; background: #f1f5f9; }
+.nav .btn { background: #2563eb; color: #fff; }
+.nav .btn:hover { background: #1d4ed8; }
+
+/* Desktop */
+@media (min-width: 800px) {
+  .menu-btn { display: none; }
+  .nav {
+    display: flex;
+    margin-left: auto;
+    align-items: center;
+  }
+}
+
+/* Mobile: menú deslizante */
+@media (max-width: 799px) {
+  .nav {
+    position: fixed;
+    inset: 64px 0 0 0; /* debajo del header (64px) */
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border-top: 1px solid #e5e7eb;
+    transform: translateY(-100%);
+    transition: transform .2s ease;
+  }
+  .nav.open { transform: translateY(0); }
+}
+
+/* ===========================
+   Cositas útiles
+   =========================== */
+/* Quitar scrollbars del carrusel si las usas luego */
+.no-scrollbar {
+  scrollbar-width: none;       /* Firefox */
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;               /* Chrome/Safari */
+}
+
+/* Grid de tarjetas */
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 640px) {
+  .cards-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 900px) {
+  .cards-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.card {
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #fff;
+  padding: 16px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.03);
+}
+.card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+
+/* Botón flotante del chat */
+.chat-fab {
+  position: fixed; right: 16px; bottom: 16px; z-index: 60;
+  width: 56px; height: 56px; border-radius: 9999px;
+  background: #2563eb; color: #fff; border: 0; cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0,0,0,.15); font-size: 24px;
+  display: grid; place-items: center;
+}
+.chat-fab:hover { background: #1d4ed8; }
+
+/* Ventana del chat */
+.chat-window {
+  position: fixed; right: 16px; bottom: 84px; z-index: 60;
+  width: 360px; max-width: calc(100vw - 32px);
+  border: 1px solid #e5e7eb; border-radius: 16px; background: #fff;
+  box-shadow: 0 20px 40px rgba(0,0,0,.16); overflow: hidden;
+}
+.chat-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 12px; border-bottom: 1px solid #e5e7eb; background: #f8fafc;
+}
+.chat-tabs { display: flex; gap: 6px; padding: 8px; border-bottom: 1px solid #e5e7eb; }
+.chat-tab {
+  padding: 6px 10px; border-radius: 9999px; border: 1px solid #e5e7eb;
+  background: #fff; font-size: 13px; cursor: pointer;
+}
+.chat-tab.active { background: #2563eb; color: #fff; border-color: transparent; }
+
+.chat-body { height: 380px; display: flex; flex-direction: column; }
+
+/* Lista de mensajes */
+.msg-list { flex: 1; overflow: auto; padding: 12px; background: #f8fafc; }
+.msg { max-width: 76%; margin-bottom: 8px; padding: 8px 10px; border-radius: 12px; font-size: 14px; }
+.msg.you { margin-left: auto; background: #2563eb; color: #fff; border-bottom-right-radius: 4px; }
+.msg.doc { margin-right: auto; background: #fff; border: 1px solid #e5e7eb; border-bottom-left-radius: 4px; }
+.msg.meta { margin: 8px auto; font-size: 12px; color: #64748b; background: transparent }
+
+/* Input de mensaje */
+.msg-form { display: flex; gap: 8px; padding: 8px; border-top: 1px solid #e5e7eb; background: #fff; }
+.msg-input { flex: 1; border: 1px solid #e5e7eb; border-radius: 12px; padding: 10px; font-size: 14px; }
+.msg-send { padding: 10px 14px; border-radius: 12px; border: 0; background: #2563eb; color:#fff; cursor: pointer; }
+
+/* Formulario de triage */
+.triage { padding: 12px; display: grid; gap: 10px; overflow: auto; }
+.triage input, .triage textarea, .triage select {
+  width: 100%; border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px; font-size: 14px;
+}
+
+/* Video */
+.video-wrap { padding: 12px; display: grid; gap: 12px; }
+.video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.video-box { background: #0f172a; border-radius: 12px; aspect-ratio: 16/10; overflow: hidden; display: grid; place-items: center; }
+.video-box video { width: 100%; height: 100%; object-fit: cover; }
+.video-actions { display: flex; gap: 8px; }
+.video-btn { padding: 10px 12px; border-radius: 10px; border: 1px solid #e5e7eb; background: #fff; cursor: pointer; }
+.video-btn.primary { background:#2563eb; color:#fff; border-color: transparent; }
+
+/* Burbujas con imagen en el chat */
+.msg.image { padding: 0; background: transparent; border: none; }
+.msg.you.image { background: transparent; }
+.msg.image img {
+  display: block;
+  max-width: 220px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}
+.msg.image .img-name {
+  font-size: 12px; color: #e2e8f0; margin-top: 4px; text-align: right;
+}
+
+/* Inbox del doctor */
+.inbox { display: grid; gap: 8px; }
+.inbox-item {
+  width: 100%; text-align: left; background: #fff; border: 1px solid #e5e7eb;
+  border-radius: 12px; padding: 10px; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+}
+.inbox-item.active { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+.inbox-title { display: flex; gap: 10px; align-items: center; }
+.inbox-title .avatar {
+  width: 32px; height: 32px; border-radius: 9999px; background: #2563eb; color: #fff;
+  display: grid; place-items: center; font-weight: 700;
+}
+.inbox-title .name { font-weight: 600; }
+.inbox-title .line { font-size: 12px; color: #64748b; }
+.badge {
+  background: #ef4444; color: #fff; font-size: 12px; border-radius: 9999px; padding: 2px 8px; font-weight: 700;
+}
+
+/* Triage card en el panel del doctor */
+.triage-card { margin: 8px auto; padding: 10px; border: 1px solid #e5e7eb; border-radius: 12px; background: #f8fafc; }
+.triage-title { font-weight: 700; margin-bottom: 8px; }
+.triage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 14px; }
+@media (max-width: 640px) {
+  .triage-grid { grid-template-columns: 1fr; }
+}
+
+.chat-fab { right: 20px; bottom: 20px; z-index: 9999; }
+.chat-window { right: 20px; bottom: 88px; z-index: 9999; }
